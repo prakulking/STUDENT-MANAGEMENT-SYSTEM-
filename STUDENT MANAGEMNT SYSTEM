@@ -1,0 +1,157 @@
+import json
+import os
+
+FILENAME = "students.json"
+
+
+# Load students from file
+def load_students():
+    if os.path.exists(FILENAME):
+        with open(FILENAME, "r") as file:
+            return json.load(file)
+    return []
+
+
+# Save students to file
+def save_students(students):
+    with open(FILENAME, "w") as file:
+        json.dump(students, file, indent=4)
+
+
+# Add Student
+def add_student(students):
+
+    student_id = input("Enter Student ID: ")
+    name = input("Enter Student Name: ")
+    marks = input("Enter Student Marks: ")
+
+    student = {
+        "id": student_id,
+        "name": name,
+        "marks": marks
+    }
+
+    students.append(student)
+
+    save_students(students)
+
+    print("Student Added Successfully")
+
+
+# View Students
+def view_students(students):
+
+    if len(students) == 0:
+        print("No Students Found")
+        return
+
+    print("\n----- Student Records -----")
+
+    for student in students:
+
+        print(
+            f"ID: {student['id']} | "
+            f"Name: {student['name']} | "
+            f"Marks: {student['marks']}"
+        )
+
+
+# Search Student
+def search_student(students):
+
+    search_id = input("Enter Student ID: ")
+
+    for student in students:
+
+        if student["id"] == search_id:
+
+            print("\nStudent Found")
+
+            print(
+                f"ID: {student['id']} | "
+                f"Name: {student['name']} | "
+                f"Marks: {student['marks']}"
+            )
+
+            return
+
+    print("Student Not Found")
+
+
+# Update Student
+def update_student(students):
+
+    update_id = input("Enter Student ID to Update: ")
+
+    for student in students:
+
+        if student["id"] == update_id:
+
+            student["name"] = input("Enter New Name: ")
+            student["marks"] = input("Enter New Marks: ")
+
+            save_students(students)
+
+            print("Student Updated Successfully")
+
+            return
+
+    print("Student Not Found")
+
+
+# Delete Student
+def delete_student(students):
+
+    delete_id = input("Enter Student ID to Delete: ")
+
+    for student in students:
+
+        if student["id"] == delete_id:
+
+            students.remove(student)
+
+            save_students(students)
+
+            print("Student Deleted Successfully")
+
+            return
+
+    print("Student Not Found")
+
+
+# Main Program
+students = load_students()
+
+while True:
+
+    print("\n===== STUDENT MANAGEMENT SYSTEM =====")
+    print("1. Add Student")
+    print("2. View Students")
+    print("3. Search Student")
+    print("4. Update Student")
+    print("5. Delete Student")
+    print("6. Exit")
+
+    choice = input("Enter Your Choice: ")
+
+    if choice == "1":
+        add_student(students)
+
+    elif choice == "2":
+        view_students(students)
+
+    elif choice == "3":
+        search_student(students)
+
+    elif choice == "4":
+        update_student(students)
+
+    elif choice == "5":
+        delete_student(students)
+
+    elif choice == "6":
+        print("Thank You")
+        break
+
+    else:
+        print("Invalid Choice")
